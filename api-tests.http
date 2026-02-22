@@ -1,0 +1,115 @@
+### Forum Hub API - Testes HTTP
+### Use este arquivo com extensões REST Client (VS Code) ou IntelliJ HTTP Client
+
+@baseUrl = http://localhost:8080
+@token = seu-token-aqui
+
+### ========================================
+### AUTENTICAÇÃO
+### ========================================
+
+### 1. Cadastrar Usuário
+POST {{baseUrl}}/auth/cadastro
+Content-Type: application/json
+
+{
+  "nome": "Maria Silva",
+  "email": "maria@email.com",
+  "senha": "senha123"
+}
+
+### 2. Login (Copie o token retornado)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "maria@email.com",
+  "senha": "senha123"
+}
+
+### ========================================
+### CURSOS
+### ========================================
+
+### 3. Listar Cursos
+GET {{baseUrl}}/cursos
+
+### ========================================
+### TÓPICOS
+### ========================================
+
+### 4. Criar Tópico (Requer Token)
+POST {{baseUrl}}/topicos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "Dúvida sobre Spring Security",
+  "mensagem": "Como configurar autenticação JWT no Spring Boot 3?",
+  "cursoId": 1
+}
+
+### 5. Listar Todos os Tópicos
+GET {{baseUrl}}/topicos?page=0&size=10&sort=dataCriacao,desc
+
+### 6. Buscar Tópico por ID
+GET {{baseUrl}}/topicos/1
+
+### 7. Atualizar Tópico (Requer Token + Ser Autor)
+PUT {{baseUrl}}/topicos/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "Dúvida sobre Spring Security - RESOLVIDO",
+  "mensagem": "Como configurar autenticação JWT no Spring Boot 3? Consegui resolver!"
+}
+
+### 8. Deletar Tópico (Requer Token + Ser Autor)
+DELETE {{baseUrl}}/topicos/1
+Authorization: Bearer {{token}}
+
+### ========================================
+### TESTES DE VALIDAÇÃO
+### ========================================
+
+### 9. Cadastrar com email inválido (Deve retornar 400)
+POST {{baseUrl}}/auth/cadastro
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "email": "email-invalido",
+  "senha": "senha123"
+}
+
+### 10. Criar tópico sem título (Deve retornar 400)
+POST {{baseUrl}}/topicos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titulo": "",
+  "mensagem": "Mensagem sem título",
+  "cursoId": 1
+}
+
+### 11. Criar tópico sem autenticação (Deve retornar 401)
+POST {{baseUrl}}/topicos
+Content-Type: application/json
+
+{
+  "titulo": "Teste",
+  "mensagem": "Teste sem token",
+  "cursoId": 1
+}
+
+### ========================================
+### DOCUMENTAÇÃO
+### ========================================
+
+### 12. Swagger UI
+GET {{baseUrl}}/swagger-ui.html
+
+### 13. OpenAPI JSON
+GET {{baseUrl}}/v3/api-docs

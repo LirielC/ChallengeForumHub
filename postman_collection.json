@@ -1,0 +1,208 @@
+{
+  "info": {
+    "name": "Forum Hub API",
+    "description": "Coleção de requisições para a API Forum Hub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Cadastrar Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"maria@email.com\",\n  \"senha\": \"senha123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/cadastro",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "cadastro"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set(\"token\", response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"maria@email.com\",\n  \"senha\": \"senha123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cursos",
+      "item": [
+        {
+          "name": "Listar Cursos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cursos",
+              "host": ["{{base_url}}"],
+              "path": ["cursos"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tópicos",
+      "item": [
+        {
+          "name": "Criar Tópico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dúvida sobre Spring Security\",\n  \"mensagem\": \"Como configurar autenticação JWT no Spring Boot 3?\",\n  \"cursoId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/topicos",
+              "host": ["{{base_url}}"],
+              "path": ["topicos"]
+            }
+          }
+        },
+        {
+          "name": "Listar Todos os Tópicos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/topicos?page=0&size=10&sort=dataCriacao,desc",
+              "host": ["{{base_url}}"],
+              "path": ["topicos"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "dataCriacao,desc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Tópico por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/topicos/1",
+              "host": ["{{base_url}}"],
+              "path": ["topicos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Tópico",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dúvida sobre Spring Security - RESOLVIDO\",\n  \"mensagem\": \"Como configurar autenticação JWT no Spring Boot 3? Consegui resolver!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/topicos/1",
+              "host": ["{{base_url}}"],
+              "path": ["topicos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Tópico",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/topicos/1",
+              "host": ["{{base_url}}"],
+              "path": ["topicos", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
